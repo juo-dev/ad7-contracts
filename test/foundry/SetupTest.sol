@@ -35,7 +35,7 @@ contract SetupTest is Test {
     }
 
     function _deployContracts() internal {
-        rolesRegistry = new SftRolesRegistrySingleRole(address(0)); // marketplace address will be set later
+        rolesRegistry = new SftRolesRegistrySingleRole();
         royalties = new Ad7MarketplaceRoyalties();
         royalties.initialize(
             address(this),
