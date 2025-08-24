@@ -1,0 +1,65 @@
+{
+  "license": "CC0-1.0",
+  "scripts": {
+    "fetch-foundry": "curl -L https://foundry.paradigm.xyz | bash",
+    "foundry-install": "foundryup",
+    "foundry-test": "forge test -vvv --root . --out forge-artifacts",
+    "test": "npx hardhat test",
+    "compile": "npx hardhat compile",
+    "node": "npx hardhat node",
+    "coverage": "npx hardhat coverage",
+    "clean": "npx hardhat clean",
+    "lint": "npx eslint .",
+    "lint:staged": "npx lint-staged",
+    "lint:fix": "npx eslint . --fix && npx prettier --write .",
+    "contract-size": "npx hardhat size-contracts",
+    "deploy:nft-rental-marketplace:polygon": "npx hardhat run --network polygon scripts/nft-rental-marketplace/01-deploy.ts",
+    "deploy:nft-rental-marketplace:moonbeam": "npx hardhat run --network moonbeam scripts/nft-rental-marketplace/01-deploy.ts",
+    "deploy:ad7-marketplace-royalties:polygon": "npx hardhat run --network polygon scripts/ad7-marketplace-royalties/01-deploy.ts",
+    "deploy:ad7-marketplace-royalties:moonbeam": "npx hardhat run --network moonbeam scripts/ad7-marketplace-royalties/01-deploy.ts",
+    "create-offer:ad7-sft-marketplace:polygon": "npx hardhat run scripts/ad7-sft-marketplace/02-create-offer.ts --network polygon",
+    "cancel-offer:ad7-sft-marketplace:polygon": "npx hardhat run scripts/ad7-sft-marketplace/03-cancel-offer.ts --network polygon",
+    "propose-upgrade:ad7-sft-marketplace:polygon": "npx hardhat run scripts/ad7-sft-marketplace/06-propose-upgrade.ts --network polygon"
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "npm run lint:staged"
+    }
+  },
+  "dependencies": {
+    "@govtechsg/ethers-aws-kms-signer": "^2.1.0",
+    "@nomicfoundation/hardhat-network-helpers": "^1.0.6",
+    "@openzeppelin/contracts": "^4.8.0-rc.1",
+    "@openzeppelin/contracts-upgradeable": "^4.8.0-rc.1",
+    "@openzeppelin/hardhat-upgrades": "^3.0.5",
+    "@peculiar/asn1-ecc": "^2.3.8",
+    "defender-admin-client": "^1.37.0",
+    "dotenv": "^16.0.3",
+    "hardhat": "^2.22.2",
+    "hardhat-contract-sizer": "^2.6.1",
+    "hardhat-spdx-license-identifier": "^2.0.3",
+    "prettier": "^2.7.1",
+    "prettier-plugin-solidity": "^1.0.0-beta.24"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.0.6",
+    "@nomicfoundation/hardhat-foundry": "1.0.1",
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@nomiclabs/hardhat-etherscan": "^3.1.1",
+    "@openzeppelin/contracts": "^4.8.0-rc.1",
+    "@openzeppelin/contracts-upgradeable": "^4.8.0-rc.1",
+    "@typechain/ethers-v6": "^0.5.1",
+    "@typechain/hardhat": "^9.1.0",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.9.0",
+    "chai": "^4.4.1",
+    "ethers": "^6.11.1",
+    "hardhat-gas-reporter": "^1.0.9",
+    "prettier": "^2.7.1",
+    "prettier-plugin-solidity": "^1.0.0-beta.24",
+    "solidity-coverage": "^0.8.2",
+    "ts-node": "^10.9.1",
+    "typechain": "^8.1.0",
+    "typescript": "^4.8.4"
+  }
+}
